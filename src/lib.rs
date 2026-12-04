@@ -530,8 +530,12 @@ impl Database {
 
             if read_global {
                 let _ = fontconfig.merge_config(Path::new("/etc/fonts/local.conf"));
+                // FreeBSD/NetBSD/OpenBSD (and Homebrew-style prefixes) install
+                // fontconfig under /usr/local rather than /etc.
+                let _ = fontconfig.merge_config(Path::new("/usr/local/etc/fonts/local.conf"));
             }
             let _ = fontconfig.merge_config(Path::new("/etc/fonts/fonts.conf"));
+            let _ = fontconfig.merge_config(Path::new("/usr/local/etc/fonts/fonts.conf"));
         }
 
         for fontconfig_parser::Alias {
