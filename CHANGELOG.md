@@ -5,6 +5,8 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/)
 and this project adheres to [Semantic Versioning](http://semver.org/).
 
 ## [Unreleased]
+### Fixed
+- Excessive memory allocation when loading a malformed font collection.
 
 ## [0.24.0] - 2026-07-29
 ### Added

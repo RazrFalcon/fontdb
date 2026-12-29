@@ -206,5 +206,10 @@ pub fn fonts_in_collection(data: &[u8]) -> Option<u32> {
     }
 
     s.skip::<u32>(); // version
-    s.read::<u32>()
+    let number_of_faces = s.read::<u32>()?;
+    if usize::num_from(number_of_faces) > data.len() / Offset32::SIZE {
+        return Some(0); // malformed
+    }
+
+    Some(number_of_faces)
 }

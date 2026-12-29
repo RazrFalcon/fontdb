@@ -13,3 +13,13 @@ fn add_fonts_and_get_ids_back() {
     let font = font_db.face(id).unwrap();
     assert!(font.families.iter().any(|(name, _)| name == "Tuffy"));
 }
+
+#[test]
+fn malformed_collection_size() {
+    // A collection header that claims to have u32::MAX faces.
+    let data = b"ttcf\0\0\0\0\xff\xff\xff\xff";
+    let mut font_db = fontdb::Database::new();
+    let ids = font_db.load_font_source(fontdb::Source::Binary(Arc::new(data)));
+
+    assert!(ids.is_empty());
+}
